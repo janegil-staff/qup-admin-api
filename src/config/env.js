@@ -11,6 +11,8 @@ export const env = {
   // Shared with the qup-admin web app. When set, only requests forwarded by it are accepted.
   proxySecret: process.env.PROXY_SECRET || null,
   trustProxy: process.env.TRUST_PROXY ?? "loopback, linklocal, uniquelocal",
+  // How often npm / crates.io download numbers are fetched; 0 turns the schedule off
+  packageSyncHours: process.env.PACKAGE_SYNC_HOURS === undefined ? 6 : Number(process.env.PACKAGE_SYNC_HOURS),
 };
 
 export function assertEnv() {

@@ -53,3 +53,4 @@ const limiter = (windowMs, limit, error) =>
 export const authLimiter = limiter(15 * 60_000, 20, "Too many sign-in attempts. Try again in a few minutes.");
 export const apiLimiter = limiter(60_000, 300, "Too many requests");
 export const hitLimiter = limiter(60_000, 240, "Too many requests"); // per visitor IP
+export const syncLimiter = limiter(15 * 60_000, 10, "Synced a lot just now. Try again in a few minutes."); // each sync calls npm and crates.io
