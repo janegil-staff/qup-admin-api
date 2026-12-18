@@ -62,14 +62,14 @@ describe("summary", () => {
     assert.deepEqual(body.series.map((s) => s.visitors), [2, 0, 2]); // asi's late-night visit lands on the 16th
     assert.equal(body.series[2].bySite.asi.visitors, 1);
     assert.equal(body.series[2].bySite.recover.pageviews, 1);
-    assert.deepEqual(Object.keys(body.series[0].bySite), ["qupda", "space", "asi", "recover", "pulse"]);
+    assert.deepEqual(Object.keys(body.series[0].bySite), ["qupda", "space", "asi", "recover", "pulse", "dating"]);
   });
 
   test("breakdowns", async () => {
     await seed();
     const { body } = await api.get(`/api/stats/summary?${range}`).expect(200);
     assert.deepEqual(body.bySite.map((s) => [s.site, s.visitors, s.pageviews, s.storeClicks]), [
-      ["qupda", 0, 0, 0], ["space", 2, 3, 0], ["asi", 1, 1, 0], ["recover", 1, 1, 2], ["pulse", 0, 0, 0],
+      ["qupda", 0, 0, 0], ["space", 2, 3, 0], ["asi", 1, 1, 0], ["recover", 1, 1, 2], ["pulse", 0, 0, 0], ["dating", 0, 0, 0],
     ]);
     assert.deepEqual(body.pages[0], { site: "space", path: "/", pageviews: 2, visitors: 2 });
     assert.deepEqual(body.sources, [{ key: "google.com", visitors: 2 }, { key: "linkedin", visitors: 1 }]);

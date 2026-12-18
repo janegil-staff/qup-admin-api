@@ -1,6 +1,6 @@
 # qup-admin-api
 
-Privacy-friendly visit analytics for the qupda.com sites, behind **admin.qupda.com**.
+Privacy-friendly visit analytics for the qupda.com sites (qupda.com, space, asi, recover, pulse and dating), behind **admin.qupda.com**.
 Node + Express + MongoDB, deployed on DigitalOcean App Platform.
 
 - `POST /api/hit` — page views, events and "live" pings from `t.js` on the sites (no cookies, no IP stored)

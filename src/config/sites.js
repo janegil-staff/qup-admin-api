@@ -7,6 +7,7 @@ export const SITES = [
   { id: "asi", name: "Qup ASI", hosts: ["asi.qupda.com", "qupasi.com", "www.qupasi.com"] },
   { id: "recover", name: "Qup Recover", hosts: ["recover.qupda.com"] },
   { id: "pulse", name: "Qup Pulse", hosts: ["pulse.qupda.com", "quppulse.com", "www.quppulse.com"] },
+  { id: "dating", name: "Qup Dating", hosts: ["dating.qupda.com"] },
 ];
 
 export const SITE_IDS = SITES.map((s) => s.id);

@@ -25,8 +25,18 @@ const bareHost = (h) => String(h ?? "").toLowerCase().replace(/^www\./, "");
 /** "/pricing/" → "/pricing"; query strings and #fragments are dropped. */
 export function cleanPath(pathname) {
   const p = decodeURIComponent(pathname || "/").replace(/\/{2,}/g, "/");
-  return (p.length > 1 ? p.replace(/\/$/, "") : p).slice(0, 300);
+  const trimmed = p.length > 1 ? p.replace(/\/$/, "") : p;
+  // IDs in a path become ":id", so /matches/6b25…a15 and /matches/7c1d…b02 count as one page, and no chat or
+  // profile ID is stored (Qup Dating's signed-in pages, for example)
+  return trimmed
+    .split("/")
+    .map((part) => (ID_PART.test(part) ? ":id" : part))
+    .join("/")
+    .slice(0, 300);
 }
+
+/** A MongoDB ObjectId, a UUID, or a long number. */
+const ID_PART = /^(?:[0-9a-f]{24}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\d{6,})$/i;
 
 /** Where the visit came from: a utm_source, else the referring site (not the site itself). */
 export function sourceOf(url, referrer, site) {

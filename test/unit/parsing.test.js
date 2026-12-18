@@ -12,6 +12,7 @@ describe("sites", () => {
     assert.equal(siteForHost("www.qupda.com").id, "qupda");
     assert.equal(siteForHost("SPACE.qupda.com").id, "space");
     assert.equal(siteForHost("quppulse.com").id, "pulse");
+    assert.equal(siteForHost("dating.qupda.com").id, "dating");
     assert.equal(siteForHost("localhost"), null);
     assert.equal(siteForHost("qup-space-81lj.vercel.app"), null);
   });
@@ -23,6 +24,13 @@ describe("paths and sources", () => {
     assert.equal(cleanPath("/"), "/");
     assert.equal(cleanPath("//a//b/"), "/a/b");
     assert.equal(cleanPath("/caf%C3%A9"), "/café");
+  });
+  test("IDs in paths become :id, so they count as one page and aren't stored", () => {
+    assert.equal(cleanPath("/matches/6b254c552329875099c15a15"), "/matches/:id");
+    assert.equal(cleanPath("/u/3F2504E0-4F89-11D3-9A0C-0305E82C3301/edit/"), "/u/:id/edit");
+    assert.equal(cleanPath("/orders/12345678"), "/orders/:id");
+    assert.equal(cleanPath("/2026"), "/2026"); // a year or short number stays
+    assert.equal(cleanPath("/blog/my-post"), "/blog/my-post");
   });
   test("source is utm_source, else the referring site, never the site itself", () => {
     const site = siteForHost("space.qupda.com");
